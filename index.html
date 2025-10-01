@@ -72,12 +72,12 @@
                 options: [
                     { text: 'A. My friend is staying with us next week.', isCorrect: false },
                     { text: 'B. My uncle is staying with us this week.', isCorrect: false },
-                    { text: 'C. My aunt is staying with us this week.', isCorrect: false },
-                    { text: 'D. My aunt is staying with us next week.', isCorrect: true }
+                    { text: 'C. My aunt is staying with us this week.', isCorrect: true },
+                    { text: 'D. My aunt is staying with us next week.', isCorrect: false }
                 ],
-                correctAnswer: 'D. My aunt is staying with us next week.',
-                hint_vi: 'Nghe kỹ người nào ("aunt") và thời gian ("next week").',
-                rationale_vi: 'Đoạn audio nói: "My aunt is staying with us next week."'
+                correctAnswer: 'C. My aunt is staying with us this week.',
+                hint_vi: 'Nghe kỹ người nào ("aunt") và thời gian ("this week").',
+                rationale_vi: 'Đoạn audio nói: "My aunt is staying with us this week."'
             },
             {
                 type: 'mc',
@@ -116,7 +116,7 @@
                 type: 'multimedia',
                 mediaType: 'image',
                 mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2018/4/10/636589515739297789_566X320.jpg',
-                question: '7. Lan: Why didn’t you come to Nam’s b_______ party yesterday? - Quang: I had a headache.',
+                question: '7. Lan: Why didn’t you come to Nam’s _______ party yesterday? - Quang: I had a headache.',
                 correctAnswer: 'birthday',
                 hint_vi: 'Loại tiệc nào thường được tổ chức vào ngày sinh? (8 ký tự)',
                 rationale_vi: 'Từ cần điền là "birthday" để tạo thành cụm "birthday party" (tiệc sinh nhật).'
@@ -872,14 +872,14 @@
                 audioContent: "He has a tennis paddle and a table tennis table but he doesn't have a tennis racquet.",
                 question: '86. What doesn’t he have? - ....',
                 options: [
-                    { text: 'A. A tennis racquet', isCorrect: true },
+                    { text: 'A. A tennis racquet', isCorrect: false},
                     { text: 'B. A table tennis table', isCorrect: false },
                     { text: 'C. A tennis paddle', isCorrect: false },
-                    { text: 'D. A table tennis paddle', isCorrect: false }
+                    { text: 'D. A table tennis paddle', isCorrect: true }
                 ],
-                correctAnswer: 'A. A tennis racquet',
+                correctAnswer: 'D. A table tennis paddle',
                 hint_vi: 'Nghe về vật anh ấy không có.',
-                rationale_vi: 'Audio nói: "...but he doesn\'t have a tennis racquet."'
+                rationale_vi: 'Audio nói: "...but he doesn\'t have a table tennis paddle."'
             },
             {
                 type: 'rearrange',
@@ -909,14 +909,14 @@
                 audioContent: 'He saved some money to travel around Europe.',
                 question: '89. What did the man save some money for?',
                 options: [
-                    { text: 'A. to buy the television', isCorrect: false },
+                    { text: 'A. to buy the television', isCorrect: true },
                     { text: 'B. to travel around the world', isCorrect: false },
                     { text: 'C. to buy the new house', isCorrect: false },
-                    { text: 'D. to travel around Europe', isCorrect: true }
+                    { text: 'D. to travel around Europe', isCorrect: false }
                 ],
-                correctAnswer: 'D. to travel around Europe',
+                correctAnswer: 'A. to buy the television',
                 hint_vi: 'Nghe về mục đích tiết kiệm tiền.',
-                rationale_vi: 'Audio nói: "...to travel around Europe."'
+                rationale_vi: 'Audio nói: "... to buy a TV first."'
             },
             {
                 type: 'fill-in-the-blank',
@@ -1024,7 +1024,7 @@
             {
                 type: 'rearrange',
                 question: '100. Sắp xếp các từ/cụm từ sau thành câu đúng:',
-                words: ['two hours', 'to do', 'It takes her', 'each day', 'her homework.'],
+                words: ['two hours', 'to do', 'It takes her', 'each day.', 'her homework'],
                 correctAnswer: 'It takes her two hours to do her homework each day.',
                 hint_vi: 'Cấu trúc "It takes...".',
                 rationale_vi: 'Cấu trúc: It takes + somebody + time + to do something.'
