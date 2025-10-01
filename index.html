@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOE English Quiz Practice K7</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .word-block {
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        audio {
+            filter: sepia(20%) saturate(70%) grayscale(1) contrast(99%) brightness(90%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased text-gray-800">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // All React components and data are bundled into this single script tag.
+        
+        // --- DỮ LIỆU CÂU HỎI (from constants.ts) ---
+        const questions = [
+            {
+                type: 'mc',
+                question: '1. “Look ...” has similar meaning to “take care”.',
+                options: [
+                    { text: 'A. up', isCorrect: false },
+                    { text: 'B. at', isCorrect: false },
+                    { text: 'C. in', isCorrect: false },
+                    { text: 'D. after', isCorrect: true }
+                ],
+                correctAnswer: 'D. after',
+                hint_vi: 'Cụm động từ nào có nghĩa là "chăm sóc"?',
+                rationale_vi: 'Cụm động từ "look after" có nghĩa là "chăm sóc", đồng nghĩa với "take care".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '2. Her father is going to have tea and read the _________.',
+                correctAnswer: 'newspaper',
+                hint_vi: 'Vật mà người ta thường đọc khi uống trà. (9 ký tự)',
+                rationale_vi: 'Từ cần điền là "newspaper" (báo).'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2014/3/12/635302352490500592_Audio.mp3',
+                audioContent: 'My aunt is staying with us next week.',
+                question: '3. Listen and tick:',
+                options: [
+                    { text: 'A. My friend is staying with us next week.', isCorrect: false },
+                    { text: 'B. My uncle is staying with us this week.', isCorrect: false },
+                    { text: 'C. My aunt is staying with us this week.', isCorrect: false },
+                    { text: 'D. My aunt is staying with us next week.', isCorrect: true }
+                ],
+                correctAnswer: 'D. My aunt is staying with us next week.',
+                hint_vi: 'Nghe kỹ người nào ("aunt") và thời gian ("next week").',
+                rationale_vi: 'Đoạn audio nói: "My aunt is staying with us next week."'
+            },
+            {
+                type: 'mc',
+                question: '4. Which sentence is incorrect?',
+                options: [
+                    { text: 'A. She helps me to choose a shirt.', isCorrect: false },
+                    { text: 'B. Your explanation helps me to understand the problem.', isCorrect: false },
+                    { text: 'C. Thank for help me cleaning the car.', isCorrect: true },
+                    { text: 'D. Let me help you.', isCorrect: false }
+                ],
+                correctAnswer: 'C. Thank for help me cleaning the car.',
+                hint_vi: 'Tìm lỗi ngữ pháp sau "Thank for".',
+                rationale_vi: 'Cấu trúc đúng phải là "Thanks for helping me clean the car." hoặc "Thank you for helping me...".'
+            },
+            {
+                type: 'mc',
+                question: '5. She added a little soy sauce ... the dish.',
+                options: [
+                    { text: 'A. of', isCorrect: false },
+                    { text: 'B. up', isCorrect: false },
+                    { text: 'C. to', isCorrect: true },
+                    { text: 'D. with', isCorrect: false }
+                ],
+                correctAnswer: 'C. to',
+                hint_vi: 'Giới từ đi với động từ "add".',
+                rationale_vi: 'Cấu trúc là "add something to something" (thêm cái gì vào cái gì).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '6. Jane and Jack stood in _____ of the mirror and looked at themselves.',
+                correctAnswer: 'front',
+                hint_vi: 'Cụm từ chỉ vị trí "ở phía trước". (5 ký tự)',
+                rationale_vi: 'Cụm từ cố định là "in front of" (ở phía trước).'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'image',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2018/4/10/636589515739297789_566X320.jpg',
+                question: '7. Lan: Why didn’t you come to Nam’s b_______ party yesterday? - Quang: I had a headache.',
+                correctAnswer: 'birthday',
+                hint_vi: 'Loại tiệc nào thường được tổ chức vào ngày sinh? (8 ký tự)',
+                rationale_vi: 'Từ cần điền là "birthday" để tạo thành cụm "birthday party" (tiệc sinh nhật).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '8. Let’s put the coffee table in the middle __ the room.',
+                correctAnswer: 'of',
+                hint_vi: 'Cụm từ "in the middle of". (2 ký tự)',
+                rationale_vi: 'Cụm từ cố định chỉ vị trí "ở giữa" là "in the middle of".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '9. What are you doing, Nam? - I’m _______ a letter from Tony.',
+                correctAnswer: 'reading',
+                hint_vi: 'Hành động bạn làm với một lá thư. (7 ký tự)',
+                rationale_vi: 'Từ cần điền là "reading" (đang đọc).'
+            },
+            {
+                type: 'mc',
+                question: '10. Can you give me … meat?',
+                options: [
+                    { text: 'A. a', isCorrect: false },
+                    { text: 'B. an', isCorrect: false },
+                    { text: 'C. some', isCorrect: true },
+                    { text: 'D. few', isCorrect: false }
+                ],
+                correctAnswer: 'C. some',
+                hint_vi: '"Meat" là danh từ không đếm được.',
+                rationale_vi: 'Dùng "some" với danh từ không đếm được trong câu yêu cầu.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '11. The doctor told me to stop thinking and then took some exercises. I felt relaxing ________.',
+                correctAnswer: 'afterward',
+                hint_vi: 'Từ có nghĩa là "sau đó". (9 ký tự, kết thúc bằng "ard")',
+                rationale_vi: 'Từ cần điền là "afterward" (sau đó).'
+            },
+            {
+                type: 'rearrange',
+                question: '12. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['happy to', 'They', 'activities.', 'are very', 'join our winter'],
+                correctAnswer: 'They are very happy to join our winter activities.',
+                hint_vi: 'Câu bắt đầu bằng chủ ngữ "They".',
+                rationale_vi: 'Thứ tự đúng: S + to be + adj + to V + O.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '13. Jane is a friend __ mine.',
+                correctAnswer: 'of',
+                hint_vi: 'Cấu trúc "a friend of mine". (2 ký tự)',
+                rationale_vi: 'Cấu trúc sở hữu kép "a friend of mine" có nghĩa là "một người bạn của tôi".'
+            },
+            {
+                type: 'rearrange',
+                question: '14. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['going to', 'are', 'When', 'you', 'get married?'],
+                correctAnswer: 'When are you going to get married?',
+                hint_vi: 'Đây là câu hỏi Wh-question với "When".',
+                rationale_vi: 'Cấu trúc: Wh-word + to be + S + going to + V?'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '15. APP_IANCE',
+                correctAnswer: 'L',
+                hint_vi: 'Từ có nghĩa là "thiết bị". (1 ký tự)',
+                rationale_vi: 'Từ đúng là APPLIANCE.'
+            },
+            {
+                type: 'mc',
+                question: '16. A ... can fix your tooth.',
+                options: [
+                    { text: 'A. dentist', isCorrect: true },
+                    { text: 'B. mechanic', isCorrect: false },
+                    { text: 'C. author', isCorrect: false },
+                    { text: 'D. engineer', isCorrect: false }
+                ],
+                correctAnswer: 'A. dentist',
+                hint_vi: 'Người chữa răng.',
+                rationale_vi: 'A "dentist" là một nha sĩ.'
+            },
+            {
+                type: 'mc',
+                question: '17. How much does it … to mail a local letter in Vietnam?',
+                options: [
+                    { text: 'A. take', isCorrect: false },
+                    { text: 'B. pay', isCorrect: false },
+                    { text: 'C. require', isCorrect: false },
+                    { text: 'D. cost', isCorrect: true }
+                ],
+                correctAnswer: 'D. cost',
+                hint_vi: 'Động từ hỏi về giá cả.',
+                rationale_vi: 'Cấu trúc "How much does it cost...?" dùng để hỏi giá.'
+            },
+            {
+                type: 'mc',
+                question: '18. Every day the doctor has to … surgery on different patients.',
+                options: [
+                    { text: 'A. operate', isCorrect: false },
+                    { text: 'B. create', isCorrect: false },
+                    { text: 'C. perform', isCorrect: true },
+                    { text: 'D. cause', isCorrect: false }
+                ],
+                correctAnswer: 'C. perform',
+                hint_vi: 'Động từ đi với "surgery".',
+                rationale_vi: 'Cụm từ cố định là "perform surgery" (thực hiện phẫu thuật).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '19. SNEE_E',
+                correctAnswer: 'Z',
+                hint_vi: 'Hành động khi bạn bị cảm lạnh. (1 ký tự)',
+                rationale_vi: 'Từ đúng là SNEEZE (hắt hơi).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '20. His father bou___ him a new schoolbag yesterday.',
+                correctAnswer: 'ght',
+                hint_vi: 'Dạng quá khứ của "buy". (3 ký tự)',
+                rationale_vi: 'Quá khứ của "buy" là "bought".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '21. My sister doesn’t play tennis as well as she ___ last year.',
+                correctAnswer: 'did',
+                hint_vi: 'Trợ động từ ở thì quá khứ đơn. (3 ký tự)',
+                rationale_vi: 'Để tránh lặp lại "played", ta dùng trợ động từ "did".'
+            },
+            {
+                type: 'mc',
+                question: '22. The nurse will ... your height again.',
+                options: [
+                    { text: 'A. weigh', isCorrect: false },
+                    { text: 'B. take', isCorrect: false },
+                    { text: 'C. measure', isCorrect: true },
+                    { text: 'D. do', isCorrect: false }
+                ],
+                correctAnswer: 'C. measure',
+                hint_vi: 'Hành động để biết chiều cao.',
+                rationale_vi: 'Động từ "measure" có nghĩa là "đo lường".'
+            },
+            {
+                type: 'rearrange',
+                question: '23. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['There', 'aren’t', 'this one.', 'any buses', 'after'],
+                correctAnswer: 'There aren’t any buses after this one.',
+                hint_vi: 'Cấu trúc "There aren\'t...".',
+                rationale_vi: 'Cấu trúc: There + to be (not) + any + Noun.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '24. He often goes out ___ a walk in summer nights.',
+                correctAnswer: 'for',
+                hint_vi: 'Cụm "đi dạo". (3 ký tự)',
+                rationale_vi: 'Cụm từ cố định là "go for a walk".'
+            },
+            {
+                type: 'mc',
+                question: '25. Mary … in the dance sport club since last year.',
+                options: [
+                    { text: 'A. participates', isCorrect: false },
+                    { text: 'B. participated', isCorrect: false },
+                    { text: 'C. has participated', isCorrect: true },
+                    { text: 'D. is participating', isCorrect: false }
+                ],
+                correctAnswer: 'C. has participated',
+                hint_vi: '"since last year" là dấu hiệu của thì hiện tại hoàn thành.',
+                rationale_vi: 'Dùng thì hiện tại hoàn thành để diễn tả hành động bắt đầu trong quá khứ và vẫn tiếp tục ở hiện tại.'
+            },
+            {
+                type: 'rearrange',
+                question: '26. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['English books', 'are on', 'the shelf', 'to the right.'],
+                correctAnswer: 'English books are on the shelf to the right.',
+                hint_vi: 'Chủ ngữ là "English books".',
+                rationale_vi: 'Cấu trúc: S + to be + location.'
+            },
+            {
+                type: 'rearrange',
+                question: '27. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['April', 'is', '2015.', 'Today', '11th of'],
+                correctAnswer: 'Today is 11th of April 2015.',
+                hint_vi: 'Câu bắt đầu bằng "Today".',
+                rationale_vi: 'Cấu trúc nói ngày tháng: Today is + date.'
+            },
+            {
+                type: 'rearrange',
+                question: '28. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['exams', 'yesterday.', 'Four of us', 'had', 'important'],
+                correctAnswer: 'Four of us had important exams yesterday.',
+                hint_vi: 'Chủ ngữ là "Four of us".',
+                rationale_vi: 'Cấu trúc: S + V + O + time.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '29. The scientists in the world are _____ research on AIDS.',
+                correctAnswer: 'doing',
+                hint_vi: 'Động từ đi với "research". (5 ký tự)',
+                rationale_vi: 'Cụm từ cố định là "do research on something".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '30. Did you play volleyball ____ week? – No, I didn’t.',
+                correctAnswer: 'last',
+                hint_vi: 'Tuần trước. (4 ký tự)',
+                rationale_vi: '"Did" cho thấy đây là thì quá khứ, nên dùng "last week".'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'image',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2019/2/22/636864264144919895_566X320.jpg',
+                question: '31. She lives in a house with a lot of _______ in front of it.',
+                correctAnswer: 'flowers',
+                hint_vi: 'Xem hình ảnh. (7 ký tự)',
+                rationale_vi: 'Hình ảnh cho thấy nhiều bông hoa ("flowers") trước nhà.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '32. Mr. Ronald is very strong. He’s a weightlif___.',
+                correctAnswer: 'ter',
+                hint_vi: 'Người nâng tạ. (3 ký tự)',
+                rationale_vi: 'Từ đúng là "weightlifter" (vận động viên cử tạ).'
+            },
+            {
+                type: 'rearrange',
+                question: '33. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['going', 'Are you', 'abroad for', 'your vacation', 'next year?'],
+                correctAnswer: 'Are you going abroad for your vacation next year?',
+                hint_vi: 'Câu hỏi Yes/No với "Are you...".',
+                rationale_vi: 'Cấu trúc: To be + S + V-ing + ...?'
+            },
+            {
+                type: 'rearrange',
+                question: '34. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['all evening.', 'TV', 'My sisters', 'just sit', 'and watch'],
+                correctAnswer: 'My sisters just sit and watch TV all evening.',
+                hint_vi: 'Chủ ngữ là "My sisters".',
+                rationale_vi: 'Thứ tự câu: S + V + O + time.'
+            },
+            {
+                type: 'rearrange',
+                question: '35. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['try to', 'Our teachers', 'full potential.', 'help us', 'realize our'],
+                correctAnswer: 'Our teachers try to help us realize our full potential.',
+                hint_vi: 'Chủ ngữ là "Our teachers".',
+                rationale_vi: 'Thứ tự câu: S + V + O + to V + ...'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '36. Finally, I’m going to fly home ____ lots of Vietnamese souvenirs.',
+                correctAnswer: 'with',
+                hint_vi: 'Giới từ có nghĩa là "với". (4 ký tự)',
+                rationale_vi: 'Giới từ "with" được dùng để chỉ sự đồng hành.'
+            },
+            {
+                type: 'rearrange',
+                question: '37. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['by plane?', 'travel', 'to', 'interesting', 'Is it'],
+                correctAnswer: 'Is it interesting to travel by plane?',
+                hint_vi: 'Câu hỏi Yes/No với "Is it...".',
+                rationale_vi: 'Cấu trúc: Is it + adj + to V?'
+            },
+            {
+                type: 'mc',
+                question: '38. When’s your birthday? – ....',
+                options: [
+                    { text: 'A. 6.50', isCorrect: false },
+                    { text: 'B. June 6th', isCorrect: true },
+                    { text: 'C. June and 6', isCorrect: false },
+                    { text: 'D. a June 6', isCorrect: false }
+                ],
+                correctAnswer: 'B. June 6th',
+                hint_vi: 'Cách trả lời ngày sinh nhật.',
+                rationale_vi: 'Cách nói ngày tháng trong tiếng Anh là "Tháng + ngày (số thứ tự)".'
+            },
+            {
+                type: 'rearrange',
+                question: '39. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['eat too', 'much before', 'you go', 'You shouldn’t', 'to bed.'],
+                correctAnswer: 'You shouldn’t eat too much before you go to bed.',
+                hint_vi: 'Câu khuyên bảo với "You shouldn\'t".',
+                rationale_vi: 'Cấu trúc: S + shouldn\'t + V + ...'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '40. Nga is talking to her friend n__.',
+                correctAnswer: 'ow',
+                hint_vi: 'Bây giờ. (2 ký tự)',
+                rationale_vi: 'Từ đúng là "now" (bây giờ).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '41. The city has a popu______ of 2.6 million',
+                correctAnswer: 'lation',
+                hint_vi: 'Từ có nghĩa là "dân số". (6 ký tự)',
+                rationale_vi: 'Từ đúng là "population" (dân số).'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2019/2/23/636865180515796394_Audio.mp3',
+                audioContent: 'I just work day by day to break my bad habits.',
+                question: '42. I just work day by day to _____ my bad habits.',
+                correctAnswer: 'break',
+                hint_vi: 'Nghe động từ đi với "bad habits". (5 ký tự)',
+                rationale_vi: 'Audio nói "to break my bad habits" (để từ bỏ thói quen xấu của tôi).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '43. MEC_ANIC',
+                correctAnswer: 'H',
+                hint_vi: 'Thợ cơ khí. (1 ký tự)',
+                rationale_vi: 'Từ đúng là MECHANIC.'
+            },
+            {
+                type: 'rearrange',
+                question: '44. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['Tomorrow', 'birthday.', 'Jennifer’s', 'will be', '9th'],
+                correctAnswer: 'Tomorrow will be Jennifer’s 9th birthday.',
+                hint_vi: 'Câu bắt đầu bằng "Tomorrow".',
+                rationale_vi: 'Thứ tự: Time + will be + S.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '45. Is he interested in collecting old ______ and coins?',
+                correctAnswer: 'stamps',
+                hint_vi: 'Vật người ta thường sưu tầm cùng với tiền xu. (6 ký tự)',
+                rationale_vi: 'Người ta thường sưu tầm tem ("stamps") và tiền xu ("coins").'
+            },
+            {
+                type: 'mc',
+                question: '46. Choose the word that has the underlined part pronounced differently: A. n<u>o</u>se B. c<u>o</u>ffee C. s<u>o</u>da D. potat<u>o</u>',
+                options: [
+                    { text: 'A. nose', isCorrect: false },
+                    { text: 'B. coffee', isCorrect: true },
+                    { text: 'C. soda', isCorrect: false },
+                    { text: 'D. potato', isCorrect: false }
+                ],
+                correctAnswer: 'B. coffee',
+                hint_vi: 'Tìm âm /ɒ/ khác với âm /əʊ/.',
+                rationale_vi: '"o" trong "coffee" phát âm là /ɒ/, còn trong các từ khác là /əʊ/.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '47. COMMO_',
+                correctAnswer: 'N',
+                hint_vi: 'Phổ biến, thông thường. (1 ký tự)',
+                rationale_vi: 'Từ đúng là COMMON.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '48. M_DICINE',
+                correctAnswer: 'E',
+                hint_vi: 'Thuốc. (1 ký tự)',
+                rationale_vi: 'Từ đúng là MEDICINE.'
+            },
+            {
+                type: 'mc',
+                question: '49. In the class, nobody’s eaten Chinese food and … I.',
+                options: [
+                    { text: 'A. so am', isCorrect: false },
+                    { text: 'B. neither am', isCorrect: false },
+                    { text: 'C. neither do', isCorrect: false },
+                    { text: 'D. neither have', isCorrect: true }
+                ],
+                correctAnswer: 'D. neither have',
+                hint_vi: 'Câu đồng tình phủ định với thì hiện tại hoàn thành.',
+                rationale_vi: '"Nobody" mang nghĩa phủ định, và câu dùng thì hiện tại hoàn thành (eaten), nên câu đồng tình là "neither have I".'
+            },
+            {
+                type: 'mc',
+                question: '50. Bill ... his bike to school everyday.',
+                options: [
+                    { text: 'A. runs', isCorrect: false },
+                    { text: 'B. travels', isCorrect: false },
+                    { text: 'C. rides', isCorrect: true },
+                    { text: 'D. drives', isCorrect: false }
+                ],
+                correctAnswer: 'C. rides',
+                hint_vi: 'Động từ đi với "bike".',
+                rationale_vi: 'Ta dùng "ride a bike" (đi xe đạp).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '51. M_NUTE',
+                correctAnswer: 'I',
+                hint_vi: 'Phút. (1 ký tự)',
+                rationale_vi: 'Từ đúng là MINUTE.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '52. My aunt has two children, one boy and one ____.',
+                correctAnswer: 'girl',
+                hint_vi: 'Trái nghĩa với "boy". (4 ký tự)',
+                rationale_vi: 'Từ đúng là "girl" (cô gái).'
+            },
+            {
+                type: 'mc',
+                question: '53. He has a garage. The garage is ….',
+                options: [
+                    { text: 'A. him', isCorrect: false },
+                    { text: 'B. of him', isCorrect: false },
+                    { text: 'C. his', isCorrect: true },
+                    { text: 'D. of his', isCorrect: false }
+                ],
+                correctAnswer: 'C. his',
+                hint_vi: 'Đại từ sở hữu thay thế cho "his garage".',
+                rationale_vi: 'Đại từ sở hữu "his" được dùng để chỉ "cái của anh ấy".'
+            },
+            {
+                type: 'rearrange',
+                question: '54. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['regularly.', 'and I', 'each other', 'My friend', 'write to'],
+                correctAnswer: 'My friend and I write to each other regularly.',
+                hint_vi: 'Chủ ngữ là "My friend and I".',
+                rationale_vi: 'Cấu trúc: S + V + O + adv.'
+            },
+            {
+                type: 'rearrange',
+                question: '55. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['This is', 'with', 'her cat.', 'a photo of', 'my sister'],
+                correctAnswer: 'This is a photo of my sister with her cat.',
+                hint_vi: 'Bắt đầu bằng "This is...".',
+                rationale_vi: 'Cấu trúc giới thiệu: This is + Noun Phrase.'
+            },
+            {
+                type: 'mc',
+                question: '56. Last year I … on a home-stay to the United States.',
+                options: [
+                    { text: 'A. go', isCorrect: false },
+                    { text: 'B. goes', isCorrect: false },
+                    { text: 'C. went', isCorrect: true },
+                    { text: 'D. gone', isCorrect: false }
+                ],
+                correctAnswer: 'C. went',
+                hint_vi: '"Last year" là dấu hiệu của thì quá khứ đơn.',
+                rationale_vi: 'Hành động xảy ra trong quá khứ nên dùng thì quá khứ đơn "went".'
+            },
+            {
+                type: 'mc',
+                question: '57. I often ... my friends in front of the school gate.',
+                options: [
+                    { text: 'A. say', isCorrect: false },
+                    { text: 'B. talk', isCorrect: false },
+                    { text: 'C. speak', isCorrect: false },
+                    { text: 'D. meet', isCorrect: true }
+                ],
+                correctAnswer: 'D. meet',
+                hint_vi: 'Hành động "gặp gỡ".',
+                rationale_vi: 'Động từ "meet" có nghĩa là "gặp gỡ".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '58. We often have a ______ when the weather is fine.',
+                correctAnswer: 'picnic',
+                hint_vi: 'Bữa ăn ngoài trời. (6 ký tự)',
+                rationale_vi: 'Từ đúng là "picnic" (chuyến dã ngoại).'
+            },
+            {
+                type: 'rearrange',
+                question: '59. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['an hour', 'spends half', 'cooking', 'My mother', 'lunch.'],
+                correctAnswer: 'My mother spends half an hour cooking lunch.',
+                hint_vi: 'Cấu trúc "spend time doing something".',
+                rationale_vi: 'Cấu trúc: S + spend + time + V-ing + O.'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2015/3/6/635612601878637771_Audio.mp3',
+                audioContent: 'He likes spending time with his family.',
+                question: '60. What does he like? - ....',
+                options: [
+                    { text: 'A. Spending time with his family', isCorrect: true },
+                    { text: 'B. Spending time with her friend', isCorrect: false },
+                    { text: 'C. Spending time on his homework', isCorrect: false },
+                    { text: 'D. Spending time on facebook', isCorrect: false }
+                ],
+                correctAnswer: 'A. Spending time with his family',
+                hint_vi: 'Nghe về sở thích của anh ấy.',
+                rationale_vi: 'Audio nói: "He likes spending time with his family".'
+            },
+            {
+                type: 'rearrange',
+                question: '61. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['Which', 'fruits', 'or bananas?', 'would you', 'like, apples'],
+                correctAnswer: 'Which fruits would you like, apples or bananas?',
+                hint_vi: 'Câu hỏi lựa chọn với "Which".',
+                rationale_vi: 'Cấu trúc: Which + N + would you like, ... or ...?'
+            },
+            {
+                type: 'mc',
+                question: '62. Please don’t … so much noise.',
+                options: [
+                    { text: 'A. go', isCorrect: false },
+                    { text: 'B. make', isCorrect: true },
+                    { text: 'C. do', isCorrect: false },
+                    { text: 'D. take', isCorrect: false }
+                ],
+                correctAnswer: 'B. make',
+                hint_vi: 'Động từ đi với "noise".',
+                rationale_vi: 'Cụm từ cố định là "make noise" (làm ồn).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '63. Do you enjoy _____ given gifts by the others on your birthday?',
+                correctAnswer: 'being',
+                hint_vi: 'Sau "enjoy" là V-ing. (5 ký tự)',
+                rationale_vi: 'Sau động từ "enjoy" là một danh động từ (gerund), dạng bị động là "being + V3".'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'image',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2019/2/22/636864311576889823_566X320.jpg',
+                question: '64. Most people know that coffee makes it difficult to go to _____.',
+                correctAnswer: 'sleep',
+                hint_vi: 'Hành động vào ban đêm. (5 ký tự)',
+                rationale_vi: 'Cụm từ "go to sleep" có nghĩa là "đi ngủ".'
+            },
+            {
+                type: 'mc',
+                question: '65. Choose the word which has different stress pattern:',
+                options: [
+                    { text: 'A. unhappy', isCorrect: false },
+                    { text: 'B. comfortable', isCorrect: true },
+                    { text: 'C. expensive', isCorrect: false },
+                    { text: 'D. material', isCorrect: false }
+                ],
+                correctAnswer: 'B. comfortable',
+                hint_vi: 'Tìm từ có trọng âm rơi vào âm tiết thứ nhất.',
+                rationale_vi: '"Comfortable" có trọng âm ở âm tiết 1, các từ còn lại có trọng âm ở âm tiết 2.'
+            },
+            {
+                type: 'mc',
+                question: '66. Choose the word that has the underlined part pronounced differently from the others: A. nak<u>ed</u> B. sacr<u>ed</u> C. want<u>ed</u> D. walk<u>ed</u>',
+                options: [
+                    { text: 'A. naked', isCorrect: false },
+                    { text: 'B. sacred', isCorrect: false },
+                    { text: 'C. wanted', isCorrect: false },
+                    { text: 'D. walked', isCorrect: true }
+                ],
+                correctAnswer: 'D. walked',
+                hint_vi: 'Tìm âm /t/ khác với âm /ɪd/.',
+                rationale_vi: '"ed" trong "walked" được phát âm là /t/, trong các từ còn lại được phát âm là /ɪd/.'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'image',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2015/3/5/635611912916719858_566X320.jpg',
+                question: '67. My sister plays flute in our school _______tra.',
+                correctAnswer: 'orches',
+                hint_vi: 'Dàn nhạc. (6 ký tự)',
+                rationale_vi: 'Từ đúng là "orchestra" (dàn nhạc).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '68. PLEAS_NT',
+                correctAnswer: 'A',
+                hint_vi: 'Dễ chịu. (1 ký tự)',
+                rationale_vi: 'Từ đúng là PLEASANT.'
+            },
+            {
+                type: 'mc',
+                question: '69. Choose the word that has the underlined part pronounced differently: A. t<u>e</u>mple B. h<u>e</u>lp C. mark<u>e</u>t D. hot<u>e</u>l',
+                options: [
+                    { text: 'A. temple', isCorrect: false },
+                    { text: 'B. help', isCorrect: false },
+                    { text: 'C. market', isCorrect: true },
+                    { text: 'D. hotel', isCorrect: false }
+                ],
+                correctAnswer: 'C. market',
+                hint_vi: 'Tìm âm /ɪ/ hoặc /ə/ khác với âm /e/.',
+                rationale_vi: '"e" trong "market" phát âm là /ɪ/ hoặc /ə/, còn trong các từ khác là /e/.'
+            },
+            {
+                type: 'mc',
+                question: '70. The word “destination” has ... syllables.',
+                options: [
+                    { text: 'A. three', isCorrect: false },
+                    { text: 'B. five', isCorrect: false },
+                    { text: 'C. four', isCorrect: true },
+                    { text: 'D. none are correct', isCorrect: false }
+                ],
+                correctAnswer: 'C. four',
+                hint_vi: 'Đếm số âm tiết: des-ti-na-tion.',
+                rationale_vi: 'Từ "destination" có 4 âm tiết.'
+            },
+            {
+                type: 'mc',
+                question: '71. Choose the word that has the underlined part pronounced differently: A. b<u>u</u>ffalo B. p<u>u</u>ll C. str<u>u</u>ture D. <u>u</u>ncle',
+                options: [
+                    { text: 'A. buffalo', isCorrect: false },
+                    { text: 'B. pull', isCorrect: true },
+                    { text: 'C. structure', isCorrect: false },
+                    { text: 'D. uncle', isCorrect: false }
+                ],
+                correctAnswer: 'B. pull',
+                hint_vi: 'Tìm âm /ʊ/ khác với âm /ʌ/.',
+                rationale_vi: '"u" trong "pull" phát âm là /ʊ/, còn trong các từ khác là /ʌ/.'
+            },
+            {
+                type: 'mc',
+                question: '72. In Vietnam, students … to wear uniforms at school.',
+                options: [
+                    { text: 'A. want', isCorrect: false },
+                    { text: 'B. have', isCorrect: true },
+                    { text: 'C. ought', isCorrect: false },
+                    { text: 'D. need', isCorrect: false }
+                ],
+                correctAnswer: 'B. have',
+                hint_vi: 'Động từ chỉ sự bắt buộc.',
+                rationale_vi: 'Cấu trúc "have to" diễn tả sự bắt buộc phải làm gì.'
+            },
+            {
+                type: 'mc',
+                question: '73. Please drop … for a cup of coffee whenever you are passing.',
+                options: [
+                    { text: 'A. down', isCorrect: false },
+                    { text: 'B. in', isCorrect: true },
+                    { text: 'C. off', isCorrect: false },
+                    { text: 'D. on', isCorrect: false }
+                ],
+                correctAnswer: 'B. in',
+                hint_vi: 'Cụm động từ có nghĩa là "ghé thăm".',
+                rationale_vi: 'Cụm động từ "drop in" có nghĩa là "ghé thăm" một cách tình cờ.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '74. Everybody is waiting ___ the president in the hall now.',
+                correctAnswer: 'for',
+                hint_vi: 'Chờ đợi ai đó. (3 ký tự)',
+                rationale_vi: 'Cấu trúc "wait for somebody".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '75. We usually ____ a picnic when we have free time.',
+                correctAnswer: 'have',
+                hint_vi: 'Động từ đi với "a picnic". (4 ký tự)',
+                rationale_vi: 'Cụm từ cố định là "have a picnic".'
+            },
+            {
+                type: 'mc',
+                question: '76. How often do you jog? – ....',
+                options: [
+                    { text: 'A. Three times a week', isCorrect: true },
+                    { text: 'B. Third time a week', isCorrect: false },
+                    { text: 'C. Third times a week', isCorrect: false },
+                    { text: 'D. Three time a week', isCorrect: false }
+                ],
+                correctAnswer: 'A. Three times a week',
+                hint_vi: 'Cách trả lời câu hỏi tần suất "How often".',
+                rationale_vi: 'Cấu trúc đúng để nói tần suất là "số lần + times a + đơn vị thời gian".'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '77. Where ____ you yesterday evening? I didn’t see you.',
+                correctAnswer: 'were',
+                hint_vi: 'Động từ "to be" ở quá khứ với chủ ngữ "you". (4 ký tự)',
+                rationale_vi: '"yesterday" cho thấy đây là thì quá khứ, đi với "you" là "were".'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2013/11/29/635213183821850444_Audio.mp3',
+                audioContent: 'Today I go to the library and choose some story books.',
+                question: '78. Listen and tick:',
+                options: [
+                    { text: 'A. Today I go to the library and borrow some story books.', isCorrect: false },
+                    { text: 'B. Today I go to the library and chose some scary books.', isCorrect: false },
+                    { text: 'C. Today I go to the library and choose some story books.', isCorrect: true },
+                    { text: 'D. Today I goes to the library and chooses some story books.', isCorrect: false }
+                ],
+                correctAnswer: 'C. Today I go to the library and choose some story books.',
+                hint_vi: 'Nghe kỹ động từ ("choose") và loại sách ("story books").',
+                rationale_vi: 'Audio nói: "Today I go to the library and choose some story books."'
+            },
+            {
+                type: 'mc',
+                question: '79. My new glasses cost me … the last pair that I bought.',
+                options: [
+                    { text: 'A. three times as much as', isCorrect: true },
+                    { text: 'B. as much three times as', isCorrect: false },
+                    { text: 'C. three times more', isCorrect: false },
+                    { text: 'D. times three', isCorrect: false }
+                ],
+                correctAnswer: 'A. three times as much as',
+                hint_vi: 'Cấu trúc so sánh gấp nhiều lần.',
+                rationale_vi: 'Cấu trúc so sánh gấp bội là: "số lần + as much as".'
+            },
+            {
+                type: 'mc',
+                question: '80. I tried … to him but he still misunderstood.',
+                options: [
+                    { text: 'A. explain', isCorrect: false },
+                    { text: 'B. to explain', isCorrect: true },
+                    { text: 'C. explaining', isCorrect: false },
+                    { text: 'D. explained', isCorrect: false }
+                ],
+                correctAnswer: 'B. to explain',
+                hint_vi: '"try to do something" có nghĩa là "cố gắng làm gì".',
+                rationale_vi: 'Cấu trúc "try to V" diễn tả sự cố gắng, nỗ lực làm gì đó.'
+            },
+            {
+                type: 'rearrange',
+                question: '81. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['new to', 'something', 'that I have', 'I remember', 'tell you.'],
+                correctAnswer: 'I remember that I have something new to tell you.',
+                hint_vi: 'Câu bắt đầu bằng "I remember...".',
+                rationale_vi: 'Cấu trúc: S + V + that + clause.'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2017/3/3/636241436304616058_Audio.mp3',
+                audioContent: 'I was so tired, so I had a glass of lemonade.',
+                question: '82. I was so tired, so I had a glass of ________.',
+                correctAnswer: 'lemonade',
+                hint_vi: 'Nghe tên một loại đồ uống. (8 ký tự)',
+                rationale_vi: 'Audio nói "a glass of lemonade" (một ly nước chanh).'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '83. Keep ______, please. Our teacher is explaining the lesson.',
+                correctAnswer: 'silent',
+                hint_vi: 'Giữ im lặng. (6 ký tự)',
+                rationale_vi: 'Cấu trúc "keep + adj" (giữ...)."Keep silent" là giữ im lặng.'
+            },
+            {
+                type: 'rearrange',
+                question: '84. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['studies', 'school.', 'in the', 'She always', 'library after'],
+                correctAnswer: 'She always studies in the library after school.',
+                hint_vi: 'Câu bắt đầu với "She always...".',
+                rationale_vi: 'Cấu trúc: S + adv + V + place + time.'
+            },
+            {
+                type: 'mc',
+                question: '85. Oh, I don’t like pork. - ....',
+                options: [
+                    { text: 'A. I don’t like, too', isCorrect: false },
+                    { text: 'B. Either do I', isCorrect: false },
+                    { text: 'C. Neither do I', isCorrect: true },
+                    { text: 'D. So don’t I', isCorrect: false }
+                ],
+                correctAnswer: 'C. Neither do I',
+                hint_vi: 'Cách đáp lại một câu phủ định.',
+                rationale_vi: 'Để đồng tình với một câu phủ định, ta dùng cấu trúc "Neither + trợ động từ + S".'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2014/3/12/635302347187739278_Audio.mp3',
+                audioContent: "He has a tennis paddle and a table tennis table but he doesn't have a tennis racquet.",
+                question: '86. What doesn’t he have? - ....',
+                options: [
+                    { text: 'A. A tennis racquet', isCorrect: true },
+                    { text: 'B. A table tennis table', isCorrect: false },
+                    { text: 'C. A tennis paddle', isCorrect: false },
+                    { text: 'D. A table tennis paddle', isCorrect: false }
+                ],
+                correctAnswer: 'A. A tennis racquet',
+                hint_vi: 'Nghe về vật anh ấy không có.',
+                rationale_vi: 'Audio nói: "...but he doesn\'t have a tennis racquet."'
+            },
+            {
+                type: 'rearrange',
+                question: '87. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['on the tree?', 'Are', 'any', 'birds', 'there'],
+                correctAnswer: 'Are there any birds on the tree?',
+                hint_vi: 'Câu hỏi Yes/No với "Are there...".',
+                rationale_vi: 'Cấu trúc: Are there + any + N + ...?'
+            },
+            {
+                type: 'mc',
+                question: '88. Peter sometimes helps me … my homework.',
+                options: [
+                    { text: 'A. to do', isCorrect: false },
+                    { text: 'B. do', isCorrect: false },
+                    { text: 'C. with', isCorrect: false },
+                    { text: 'D. All are correct', isCorrect: true }
+                ],
+                correctAnswer: 'D. All are correct',
+                hint_vi: 'Cấu trúc với động từ "help".',
+                rationale_vi: 'Cả ba cấu trúc "help somebody to do something", "help somebody do something", và "help somebody with something" đều đúng.'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2016/12/8/636168090746217437_Audio.mp3',
+                audioContent: 'He saved some money to travel around Europe.',
+                question: '89. What did the man save some money for?',
+                options: [
+                    { text: 'A. to buy the television', isCorrect: false },
+                    { text: 'B. to travel around the world', isCorrect: false },
+                    { text: 'C. to buy the new house', isCorrect: false },
+                    { text: 'D. to travel around Europe', isCorrect: true }
+                ],
+                correctAnswer: 'D. to travel around Europe',
+                hint_vi: 'Nghe về mục đích tiết kiệm tiền.',
+                rationale_vi: 'Audio nói: "...to travel around Europe."'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '90. Could you give me some cookies? - ____ you are.',
+                correctAnswer: 'Here',
+                hint_vi: 'Cụm từ dùng khi đưa cho ai đó thứ gì. (4 ký tự)',
+                rationale_vi: 'Cụm từ "Here you are" có nghĩa là "Của bạn đây".'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2014/3/12/635302333504175244_Audio.mp3',
+                audioContent: 'After the invention of special breathing equipment, man could swim freely underwater.',
+                question: '91. What could man do after the invention of breathing equipment? - ....',
+                options: [
+                    { text: 'A. Man could breathe freely underwater', isCorrect: false },
+                    { text: 'B. Man could swim freely undersea', isCorrect: false },
+                    { text: 'C. Man could swim freely underwater', isCorrect: true },
+                    { text: 'D. Man could breathe freely in the swimming pool', isCorrect: false }
+                ],
+                correctAnswer: 'C. Man could swim freely underwater',
+                hint_vi: 'Nghe về khả năng của con người sau phát minh.',
+                rationale_vi: 'Audio nói: "...man could swim freely underwater."'
+            },
+            {
+                type: 'multimedia',
+                mediaType: 'audio',
+                mediaSource: 'https://res.ioe.vn/edu/EOlympic/ExamData/ImageExam/2014/3/12/635302360873643316_Audio.mp3',
+                audioContent: 'There were many sharks, dolphins and turtles.',
+                question: '92. Listen and tick:',
+                options: [
+                    { text: 'A. There were many sharks, dolphins and turtles.', isCorrect: true },
+                    { text: 'B. There weren’t many sharks, dolphins and turtles.', isCorrect: false },
+                    { text: 'C. There were some sharks, dolphins and turtles.', isCorrect: false },
+                    { text: 'D. There were sometimes many sharks, dolphins and turtles.', isCorrect: false }
+                ],
+                correctAnswer: 'A. There were many sharks, dolphins and turtles.',
+                hint_vi: 'Nghe kỹ số lượng ("many") các loài vật.',
+                rationale_vi: 'Audio nói: "There were many sharks, dolphins and turtles."'
+            },
+            {
+                type: 'rearrange',
+                question: '93. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['in a factory', 'five days a', 'week.', 'Mr. John works'],
+                correctAnswer: 'Mr. John works in a factory five days a week.',
+                hint_vi: 'Câu bắt đầu bằng "Mr. John works".',
+                rationale_vi: 'Cấu trúc: S + V + place + time.'
+            },
+            {
+                type: 'mc',
+                question: '94. The medicines ... the symptoms of the common cold.',
+                options: [
+                    { text: 'A. relieve', isCorrect: true },
+                    { text: 'B. disappear', isCorrect: false },
+                    { text: 'C. catch', isCorrect: false },
+                    { text: 'D. prevents', isCorrect: false }
+                ],
+                correctAnswer: 'A. relieve',
+                hint_vi: 'Làm giảm bớt triệu chứng.',
+                rationale_vi: 'Động từ "relieve" có nghĩa là "làm dịu, làm giảm bớt".'
+            },
+            {
+                type: 'rearrange',
+                question: '95. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['I catch the', 'bus near my', 'house and then', 'walk from the', 'bus stop to school.'],
+                correctAnswer: 'I catch the bus near my house and then walk from the bus stop to school.',
+                hint_vi: 'Câu bắt đầu bằng "I catch the bus...".',
+                rationale_vi: 'Câu kể lại trình tự hành động.'
+            },
+            {
+                type: 'rearrange',
+                question: '96. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['called Peter', 'left a message', 'for you', 'A man', 'at the hotel.'],
+                correctAnswer: 'A man called Peter left a message for you at the hotel.',
+                hint_vi: 'Chủ ngữ là "A man...".',
+                rationale_vi: 'Cấu trúc: S (A man called Peter) + V + O + place.'
+            },
+            {
+                type: 'mc',
+                question: '97. We bought ... as souvenirs for our parents.',
+                options: [
+                    { text: 'A. all kinds of stamp', isCorrect: false },
+                    { text: 'B. all kind of stamp', isCorrect: false },
+                    { text: 'C. all kind of stamps', isCorrect: false },
+                    { text: 'D. all kinds of stamps', isCorrect: true }
+                ],
+                correctAnswer: 'D. all kinds of stamps',
+                hint_vi: '"kinds" và "stamps" đều phải ở dạng số nhiều.',
+                rationale_vi: 'Sau "all kinds of" là một danh từ số nhiều.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '98. Goodbye! – Bye, ___ you later.',
+                correctAnswer: 'see',
+                hint_vi: 'Hẹn gặp lại. (3 ký tự)',
+                rationale_vi: 'Cụm từ "See you later" là cách chào tạm biệt phổ biến.'
+            },
+            {
+                type: 'fill-in-the-blank',
+                question: '99. How often do you _____ your room?',
+                correctAnswer: 'clean',
+                hint_vi: 'Hành động dọn dẹp. (5 ký tự)',
+                rationale_vi: 'Từ "clean" có nghĩa là "dọn dẹp".'
+            },
+            {
+                type: 'rearrange',
+                question: '100. Sắp xếp các từ/cụm từ sau thành câu đúng:',
+                words: ['two hours', 'to do', 'It takes her', 'each day', 'her homework.'],
+                correctAnswer: 'It takes her two hours to do her homework each day.',
+                hint_vi: 'Cấu trúc "It takes...".',
+                rationale_vi: 'Cấu trúc: It takes + somebody + time + to do something.'
+            }
+        ];
+        
+        // --- Component: MediaDisplay (from components/ui/MediaDisplay.tsx) ---
+        const MediaDisplay = ({ question, showMessage }) => {
+            if (question.mediaType === 'image') {
+                return (
+                    <div className="w-full p-4 bg-gray-100 rounded-xl mb-4 text-center border-2 border-dashed border-gray-300">
+                        <p className="text-blue-600 font-bold mb-2">🖼️ Câu hỏi kèm Hình ảnh</p>
+                        <img 
+                            src={question.mediaSource}
+                            alt={`Hình ảnh IOE: ${question.imagePrompt || 'Chủ đề câu hỏi'}`} 
+                            className="w-full max-w-xs mx-auto rounded-lg shadow-md border-2 border-gray-300"
+                            crossOrigin="anonymous"
+                            referrerPolicy="no-referrer"
+                            onError={(e) => { 
+                                e.target.onerror = null; 
+                                e.target.src = `https://picsum.photos/566/320`; 
+                                showMessage('Lỗi tải ảnh gốc. Hiển thị ảnh thay thế.', 'error');
+                            }}
+                        />
+                        <p className="text-xs text-gray-500 mt-2 break-all">Link gốc: {question.mediaSource}</p>
+                        {question.imagePrompt && <p className="text-sm text-blue-600 mt-2 font-medium">Gợi ý nội dung: {question.imagePrompt}</p>}
+                    </div>
+                );
+            }
+
+            if (question.mediaType === 'audio') {
+                return (
+                    <div className="w-full p-4 bg-gray-100 rounded-xl mb-4 text-center border-2 border-dashed border-gray-300">
+                        <p className="text-blue-600 font-bold mb-2">🔊 Câu hỏi Nghe (Bấm Play)</p>
+                        <audio 
+                            controls
+                            src={question.mediaSource}
+                            className="w-full max-w-sm mx-auto my-2"
+                            crossOrigin="anonymous"
+                            referrerPolicy="no-referrer"
+                            onError={() => {
+                                showMessage('Lỗi tải Audio: File media có thể bị chặn.', 'error');
+                            }}
+                        >
+                            <source src={question.mediaSource} type="audio/mp3" />
+                            Trình duyệt của bạn không hỗ trợ phần tử audio.
+                        </audio>
+                        <p className="text-xs text-gray-500 mt-2 break-all">Link gốc: {question.mediaSource}</p>
+                    </div>
+                );
+            }
+            return null;
+        }
+
+        // --- Component: ProgressBar (from components/ui/ProgressBar.tsx) ---
+        const ProgressBar = ({ percentage }) => {
+            return (
+                <div className="w-full h-2 bg-blue-100 rounded-full mt-4 overflow-hidden">
+                    <div
+                        className="h-full bg-blue-500 transition-all duration-500 ease-in-out"
+                        style={{ width: `${percentage}%` }}
+                    ></div>
+                </div>
+            );
+        };
+        
+        // --- Component: MessageBox (from components/ui/MessageBox.tsx) ---
+        const MessageBox = ({ message, type }) => {
+            const [visible, setVisible] = React.useState(false);
+
+            React.useEffect(() => {
+                if (message) {
+                    setVisible(true);
+                    const timer = setTimeout(() => {
+                        setVisible(false);
+                    }, 2700);
+                    return () => clearTimeout(timer);
+                } else {
+                    setVisible(false);
+                }
+            }, [message, type]);
+
+            const baseClasses = "fixed top-4 left-1/2 -translate-x-1/2 p-4 rounded-xl shadow-xl text-center font-bold text-lg z-50 transition-all duration-300 transform";
+            
+            const typeClasses = {
+                success: 'bg-green-100 border border-green-500 text-green-800',
+                error: 'bg-red-100 border border-red-500 text-red-800',
+                info: 'bg-yellow-100 border border-yellow-500 text-yellow-800',
+            };
+
+            const visibilityClasses = visible ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none';
+
+            return (
+                <div className={`${baseClasses} ${typeClasses[type]} ${visibilityClasses}`}>
+                    {message}
+                </div>
+            );
+        };
+        
+        // --- Component: RationaleBox (from components/ui/RationaleBox.tsx) ---
+        const RationaleBox = ({ question, isCorrect, submittedAnswer }) => {
+            const boxClasses = `mt-6 p-4 rounded-xl border transition duration-300 fade-in border-l-4 ${
+                isCorrect ? 'bg-green-100 border-green-600' : 'bg-red-100 border-red-600'
+            }`;
+            
+            const submittedAnswerDisplay = () => {
+                const isFillIn = question.type === 'fill-in-the-blank' || (question.type === 'multimedia' && !question.options);
+                
+                if(isCorrect && !isFillIn) return null;
+                
+                return (
+                    <React.Fragment>
+                        <strong className="text-gray-700">
+                           Bạn đã chọn/Điền:
+                        </strong>
+                        <span className="text-red-700 font-medium break-words"> {submittedAnswer}</span>
+                        <br/>
+                    </React.Fragment>
+                );
+            }
+
+            return (
+                <div className={boxClasses}>
+                    <p className="font-bold text-lg mb-2 text-blue-700">Giải thích:</p>
+                    <div className="text-gray-700 space-y-1">
+                        {!isCorrect && submittedAnswerDisplay()}
+                        <p><strong>Đáp án đúng:</strong> <span className="text-green-800 font-semibold">{question.correctAnswer}</span></p>
+                        
+                        {question.correctAnswer_vi && (
+                            <p><strong>Dịch nghĩa:</strong> <span className="text-green-600 font-medium">{question.correctAnswer_vi}</span></p>
+                        )}
+                        <p className="pt-2 border-t border-gray-300 mt-2">{question.rationale_vi || 'Không có giải thích chi tiết.'}</p>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- Component: WordBlock (from components/ui/WordBlock.tsx) ---
+        const WordBlock = ({ word, onClick, isSource, isAnswered }) => {
+            const baseClasses = 'word-block px-3 py-2 text-base sm:text-lg font-semibold rounded-lg shadow-sm transition-all duration-150 break-words transform active:scale-95';
+            const sourceClasses = isSource ? 'bg-blue-100 text-blue-800 hover:bg-blue-200' : 'bg-gray-100 text-gray-800 border-b-2 border-gray-300';
+            const disabledClasses = 'opacity-60 cursor-default shadow-inner';
+            const interactiveClasses = 'cursor-pointer';
+
+            return (
+                <span
+                    onClick={!isAnswered ? onClick : undefined}
+                    className={`${baseClasses} ${sourceClasses} ${isAnswered ? disabledClasses : interactiveClasses}`}
+                >
+                    {word.text}
+                </span>
+            );
+        };
+        
+        // --- Component: FillInTheBlankQuestion (from components/question-types/FillInTheBlankQuestion.tsx) ---
+        const FillInTheBlankQuestion = ({ question, isAnswered, onSubmit, showMessage, questionIndex }) => {
+            const [inputValue, setInputValue] = React.useState('');
+            const inputRef = React.useRef(null);
+
+            React.useEffect(() => {
+                setInputValue('');
+                if (inputRef.current && !isAnswered) {
+                    inputRef.current.focus();
+                }
+            }, [question, isAnswered]);
+
+            const handleSubmitClick = () => {
+                const trimmedInput = inputValue.trim();
+                if (trimmedInput === '') {
+                    showMessage('Vui lòng điền câu trả lời của bạn!', 'info');
+                    return;
+                }
+                const isCorrect = trimmedInput.toLowerCase() === question.correctAnswer.toLowerCase();
+                onSubmit(trimmedInput, isCorrect);
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !isAnswered) {
+                    handleSubmitClick();
+                }
+            }
+            
+            const questionTextParts = React.useMemo(() => {
+                let text = question.question.replace(/^\d+\.\s*/, '');
+                
+                const markers = ['________', '_______', '______', '_____', '____', '___', '__', '_'];
+
+                for (const marker of markers) {
+                    if (text.includes(marker)) {
+                        const parts = text.split(marker);
+                        return [parts[0], parts.slice(1).join(marker)];
+                    }
+                }
+                return [text, '']; 
+            }, [question.question]);
+            
+            let inputClasses = 'inline-block mx-2 p-2 border-2 rounded-lg text-lg text-center shadow-sm transition duration-200 align-baseline font-mono';
+            if (isAnswered) {
+                const isSubmissionCorrect = inputValue.trim().toLowerCase() === question.correctAnswer.toLowerCase();
+                inputClasses += isSubmissionCorrect ? ' border-green-500 bg-green-50 font-bold' : ' border-red-500 bg-red-50 font-bold';
+            } else {
+                inputClasses += ' border-gray-300 focus:border-blue-500';
+            }
+
+            const inputWidthStyle = {
+                width: `${Math.max(8, question.correctAnswer.length * 1.5)}rem`, 
+                maxWidth: '100%',
+            };
+
+            return (
+                <div className="space-y-4">
+                     {question.mediaType && <MediaDisplay question={question} showMessage={showMessage} />}
+                    <div className="text-xl sm:text-2xl font-semibold mb-6 leading-relaxed text-center flex justify-center items-center flex-wrap">
+                        <span className="mr-2">{questionIndex + 1}.</span>
+                        {questionTextParts[0] && <span>{questionTextParts[0]}</span>}
+                        <input
+                            ref={inputRef}
+                            type="text"
+                            value={inputValue}
+                            onChange={(e) => setInputValue(e.target.value)}
+                            disabled={isAnswered}
+                            placeholder={isAnswered ? question.correctAnswer : ""}
+                            className={inputClasses}
+                            style={inputWidthStyle}
+                            onKeyPress={handleKeyPress}
+                            aria-label="Fill in the blank"
+                        />
+                        {questionTextParts[1] && <span>{questionTextParts[1]}</span>}
+                    </div>
+                    <button
+                        onClick={handleSubmitClick}
+                        disabled={isAnswered}
+                        className="w-full py-2 px-4 bg-green-600 text-white font-semibold rounded-lg shadow-md transition duration-300 hover:bg-green-700 mt-4 disabled:bg-gray-400 disabled:cursor-not-allowed active:scale-98"
+                    >
+                        Kiểm Tra
+                    </button>
+                </div>
+            );
+        };
+
+        // --- Component: MultipleChoiceQuestion (from components/question-types/MultipleChoiceQuestion.tsx) ---
+        const MultipleChoiceQuestion = ({ question, isAnswered, onSubmit, showMessage, questionIndex }) => {
+            const [selectedIndex, setSelectedIndex] = React.useState(null);
+
+            React.useEffect(() => {
+                setSelectedIndex(null);
+            }, [question]);
+
+            const handleSubmitClick = () => {
+                if (selectedIndex === null) {
+                    showMessage('Vui lòng chọn một đáp án!', 'info');
+                    return;
+                }
+                if(!question.options) return;
+
+                const selectedOption = question.options[selectedIndex];
+                onSubmit(selectedOption.text, selectedOption.isCorrect);
+            };
+
+            if (!question.options) {
+                return <div className="text-red-500">Lỗi: Không tìm thấy đáp án trắc nghiệm.</div>;
+            }
+
+            return (
+                <React.Fragment>
+                    {question.mediaType && <MediaDisplay question={question} showMessage={showMessage} />}
+                    
+                    <h3
+                        className="text-xl sm:text-2xl font-semibold mb-6 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: question.question.replace(/^\d+\.\s*/, `${questionIndex + 1}. `) }}
+                    />
+                    <div className="space-y-4">
+                        <div className="space-y-3">
+                            {question.options.map((option, index) => {
+                                const isSelected = selectedIndex === index;
+                                let labelClasses = "block p-4 border-2 rounded-xl shadow-md text-lg transition duration-200";
+
+                                if (isAnswered) {
+                                    labelClasses += " cursor-default";
+                                    if (option.isCorrect) {
+                                        labelClasses += " bg-green-100 border-green-500 font-bold";
+                                    } else if (isSelected) {
+                                        labelClasses += " bg-red-100 border-red-500 font-bold";
+                                    } else {
+                                        labelClasses += " border-gray-200 opacity-60";
+                                    }
+                                } else {
+                                    labelClasses += " cursor-pointer hover:bg-blue-50 hover:border-blue-300";
+                                    if(isSelected) {
+                                        labelClasses += " bg-blue-100 border-blue-500";
+                                    } else {
+                                        labelClasses += " border-gray-200";
+                                    }
+                                }
+
+                                return (
+                                    <div key={index} className="relative">
+                                        <input
+                                            type="radio"
+                                            id={`option-${questionIndex}-${index}`}
+                                            name={`mc-option-${questionIndex}`}
+                                            value={index}
+                                            className="hidden"
+                                            checked={isSelected}
+                                            onChange={() => setSelectedIndex(index)}
+                                            disabled={isAnswered}
+                                        />
+                                        <label htmlFor={`option-${questionIndex}-${index}`} className={labelClasses} dangerouslySetInnerHTML={{ __html: option.text }}></label>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        <button
+                            onClick={handleSubmitClick}
+                            disabled={isAnswered}
+                            className="w-full py-2 px-4 bg-green-600 text-white font-semibold rounded-lg shadow-md transition duration-300 hover:bg-green-700 mt-4 disabled:bg-gray-400 disabled:cursor-not-allowed active:scale-98"
+                        >
+                            Kiểm Tra
+                        </button>
+                    </div>
+                </React.Fragment>
+            );
+        };
+
+        // --- Component: RearrangeQuestion (from components/question-types/RearrangeQuestion.tsx) ---
+        const RearrangeQuestion = ({ question, isAnswered, onSubmit, showMessage, questionIndex, isCorrect }) => {
+            const [sentenceWords, setSentenceWords] = React.useState([]);
+            
+            const initialSourceWords = React.useMemo(() => {
+                return [...question.words]
+                    .map((text) => ({ id: crypto.randomUUID(), text })) 
+                    .sort(() => Math.random() - 0.5);
+            }, [question]);
+
+            const [sourceWords, setSourceWords] = React.useState(initialSourceWords);
+
+            React.useEffect(() => {
+                setSourceWords(initialSourceWords);
+                setSentenceWords([]);
+            }, [initialSourceWords]);
+
+            const handleSelectWord = (word) => {
+                setSourceWords(prev => prev.filter(w => w.id !== word.id));
+                setSentenceWords(prev => [...prev, word]);
+            };
+
+            const handleReturnWord = (word) => {
+                setSentenceWords(prev => prev.filter(w => w.id !== word.id));
+                setSourceWords(prev => [...prev, word].sort((a, b) => initialSourceWords.findIndex(sw => sw.id === a.id) - initialSourceWords.findIndex(sw => sw.id === b.id)));
+            };
+
+            const handleSubmitClick = () => {
+                if (sentenceWords.length === 0) {
+                    showMessage('Vui lòng sắp xếp các từ!', 'info');
+                    return;
+                }
+                
+                const submitted = sentenceWords.map(w => w.text).join(' ').replace(/\s+([.,?!])/g, '$1').trim();
+                const normalize = (str) => str.replace(/’/g, "'").replace(/[.,?!]/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+                
+                const isCorrectResult = normalize(submitted) === normalize(question.correctAnswer);
+                onSubmit(submitted, isCorrectResult);
+            };
+
+            return (
+                <React.Fragment>
+                    <h3
+                        className="text-xl sm:text-2xl font-semibold mb-6 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: `${questionIndex + 1}. ${question.question.replace(/^\d+\.\s*/, '')}` }}
+                    />
+                    <div className="space-y-4">
+                        <div className={`min-h-[60px] p-3 border-2 rounded-xl shadow-inner flex flex-wrap gap-2 items-center transition duration-300 ${isAnswered ? (isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50') : 'border-blue-300 bg-blue-50 border-dashed'}`}>
+                            {sentenceWords.length === 0 && !isAnswered ? (
+                                <span className="text-gray-500 italic text-sm">Chạm vào các từ bên dưới để xây dựng câu trả lời...</span>
+                            ) : (
+                                sentenceWords.map(word => (
+                                    <WordBlock key={word.id} word={word} onClick={() => handleReturnWord(word)} isSource={false} isAnswered={isAnswered} />
+                                ))
+                            )}
+                        </div>
+                        
+                        <div className="min-h-[100px] p-4 bg-gray-100 rounded-xl shadow-md flex flex-wrap gap-2 items-center border border-gray-200">
+                            {sourceWords.map(word => (
+                                <WordBlock key={word.id} word={word} onClick={() => handleSelectWord(word)} isSource={true} isAnswered={isAnswered} />
+                            ))}
+                        </div>
+                        <button
+                            onClick={handleSubmitClick}
+                            disabled={isAnswered}
+                            className="w-full py-2 px-4 bg-green-600 text-white font-semibold rounded-lg shadow-md transition duration-300 hover:bg-green-700 mt-4 disabled:bg-gray-400 disabled:cursor-not-allowed active:scale-98"
+                        >
+                            Kiểm Tra
+                        </button>
+                    </div>
+                </React.Fragment>
+            );
+        };
+        
+        // --- Component: StartScreen (from components/StartScreen.tsx) ---
+        const StartScreen = ({ onStart, totalQuestions }) => {
+            const [name, setName] = React.useState('');
+
+            const handleStart = () => {
+                if (name.trim()) {
+                    onStart(name.trim());
+                }
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && name.trim()) {
+                    handleStart();
+                }
+            };
+
+            const isButtonDisabled = name.trim() === '';
+
+            return (
+                <div className="fade-in text-center p-4">
+                    <header className="mb-8">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-2">ĐỀ ÔN IOE K7 SỐ: 01.1</h1>
+                        <p className="text-lg text-gray-500">Bộ đề luyện thi IOE dành cho khối 7</p>
+                    </header>
+                    <div className="max-w-md mx-auto bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h2 className="text-2xl font-semibold mb-4 text-gray-700">Chào mừng bạn!</h2>
+                        <p className="text-gray-600 mb-6">Mỗi câu trả lời đúng được cộng 10 điểm. Bài thi có {totalQuestions} câu.</p>
+                        <div className="space-y-4">
+                            <label htmlFor="player-name" className="block text-sm font-medium text-gray-700 text-left">Nhập tên của bạn để bắt đầu:</label>
+                            <input
+                                type="text"
+                                id="player-name"
+                                placeholder="Tên người chơi"
+                                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-lg shadow-sm transition duration-150"
+                                maxLength={50}
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                onKeyPress={handleKeyPress}
+                            />
+                            <button
+                                onClick={handleStart}
+                                disabled={isButtonDisabled}
+                                className="w-full py-3 px-4 bg-blue-500 text-white font-bold rounded-xl shadow-lg transition duration-300 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-xl active:scale-98"
+                            >
+                                Bắt Đầu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+        
+        // --- Component: EndScreen (from components/EndScreen.tsx) ---
+        const EndScreen = ({ playerName, score, totalQuestions, onRestart, onReview }) => {
+            const maxScore = totalQuestions * 10;
+            const percentage = maxScore > 0 ? (score / maxScore) * 100 : 0;
+            
+            let encouragement = "Cố gắng hơn ở lần sau nhé!";
+            if (percentage >= 90) {
+                encouragement = "Xuất sắc! Bạn thật sự là một chuyên gia!";
+            } else if (percentage >= 70) {
+                encouragement = "Làm tốt lắm! Chỉ cần cố gắng thêm một chút nữa thôi.";
+            } else if (percentage >= 50) {
+                encouragement = "Khá tốt! Hãy tiếp tục ôn luyện nhé.";
+            }
+
+            return (
+                <div className="text-center fade-in p-4">
+                    <h2 className="text-3xl font-bold mb-2 text-green-600">🎉 Hoàn Thành! 🎉</h2>
+                    <p className="text-xl text-gray-700 mb-4">
+                        Chúc mừng, <span className="font-extrabold text-blue-600">{playerName}</span>!
+                    </p>
+                     <p className="text-lg text-gray-600 mb-6">{encouragement}</p>
+                    <div className="bg-white p-8 rounded-xl shadow-lg inline-block border border-gray-100">
+                        <p className="text-2xl font-semibold mb-8 text-gray-700">Điểm số cuối cùng:</p>
+                        <p className={`text-6xl font-black mb-10 text-blue-700`}>
+                            {score} / {maxScore}
+                        </p>
+                    </div>
+                    <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        {onReview && (
+                             <button
+                                onClick={onReview}
+                                className="py-3 px-6 bg-yellow-500 text-white font-bold rounded-xl shadow-lg transition duration-300 hover:bg-yellow-600 text-lg active:scale-98"
+                            >
+                                Xem lại câu sai
+                            </button>
+                        )}
+                        <button
+                            onClick={onRestart}
+                            className="py-3 px-6 bg-blue-500 text-white font-bold rounded-xl shadow-lg transition duration-300 hover:bg-blue-600 text-lg active:scale-98"
+                        >
+                            Làm lại bài thi
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- Component: ReviewScreen (from components/ReviewScreen.tsx) ---
+        const ReviewScreen = ({ incorrectAnswers, onBack }) => {
+            return (
+                <div className="fade-in">
+                    <header className="text-center mb-8">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-yellow-600 mb-2">Ôn tập các câu sai</h1>
+                    </header>
+                    <div className="space-y-8">
+                        {incorrectAnswers.map(({ question, submittedAnswer }, index) => (
+                            <div key={index} className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                                <h3 className="text-xl sm:text-2xl font-semibold mb-4 leading-relaxed"
+                                    dangerouslySetInnerHTML={{ __html: question.question.replace(/^\d+\.\s*/, `${index + 1}. `) }}
+                                />
+                                {question.mediaType && <MediaDisplay question={question} showMessage={() => {}} />}
+                                <RationaleBox question={question} isCorrect={false} submittedAnswer={submittedAnswer} />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="mt-8 text-center">
+                        <button
+                            onClick={onBack}
+                            className="py-3 px-6 bg-blue-500 text-white font-bold rounded-xl shadow-lg transition duration-300 hover:bg-blue-600 text-lg active:scale-98"
+                        >
+                            Quay lại màn hình điểm
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+        
+        // --- Component: QuizScreen (from components/QuizScreen.tsx) ---
+        const QuizScreen = ({ playerName, onEnd, totalQuestions, questionSet }) => {
+            const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
+            const [score, setScore] = React.useState(0);
+            const [isAnswered, setIsAnswered] = React.useState(false);
+            const [isCorrect, setIsCorrect] = React.useState(false);
+            const [submittedAnswer, setSubmittedAnswer] = React.useState('');
+            const [isHintVisible, setIsHintVisible] = React.useState(false);
+            const [message, setMessage] = React.useState(null);
+            const incorrectAnswersRef = React.useRef([]);
+
+            const currentQuestion = questionSet[currentQuestionIndex];
+
+            React.useEffect(() => {
+                incorrectAnswersRef.current = [];
+            }, [questionSet]);
+
+             React.useEffect(() => {
+                setIsAnswered(false);
+                setIsCorrect(false);
+                setSubmittedAnswer('');
+                setIsHintVisible(false);
+                setMessage(null);
+            }, [currentQuestionIndex]);
+            
+            const showMessage = (text, type) => {
+                setMessage({ text, type });
+            };
+
+            const handleSubmit = (answer, isAnswerCorrect) => {
+                if (isAnswered) return;
+                
+                setIsAnswered(true);
+                setSubmittedAnswer(answer);
+                setIsCorrect(isAnswerCorrect);
+
+                if (isAnswerCorrect) {
+                    setScore(prev => prev + 10);
+                    showMessage('CHÍNH XÁC! +10 điểm', 'success');
+                } else {
+                    showMessage('SAI RỒI! Hãy xem lại nhé.', 'error');
+                    incorrectAnswersRef.current.push({ question: currentQuestion, submittedAnswer: answer });
+                }
+            };
+
+            const handleNext = () => {
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    setCurrentQuestionIndex(prev => prev + 1);
+                } else {
+                    onEnd(score, incorrectAnswersRef.current);
+                }
+            };
+
+            if (!currentQuestion) {
+                return <div className="text-center p-8">Đang tải câu hỏi...</div>;
+            }
+
+            const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            
+            const renderQuestionComponent = () => {
+                const commonProps = {
+                    question: currentQuestion,
+                    isAnswered,
+                    onSubmit: handleSubmit,
+                    showMessage,
+                    questionIndex: currentQuestionIndex,
+                    isCorrect: isCorrect, 
+                };
+
+                if (currentQuestion.type === 'rearrange') {
+                    return <RearrangeQuestion {...commonProps} />;
+                }
+                if (currentQuestion.type === 'mc' || (currentQuestion.type === 'multimedia' && currentQuestion.options)) {
+                    return <MultipleChoiceQuestion {...commonProps} />;
+                }
+                if (currentQuestion.type === 'fill-in-the-blank' || (currentQuestion.type === 'multimedia' && !currentQuestion.options)) {
+                    return <FillInTheBlankQuestion {...commonProps} />;
+                }
+                
+                return <div className="text-red-500">Lỗi: Loại câu hỏi không xác định.</div>;
+            };
+
+            return (
+                <div className="fade-in">
+                    {message && <MessageBox message={message.text} type={message.type} />}
+                    <header className="text-center mb-8">
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-2">ĐỀ ÔN IOE K7 SỐ: 01.1</h1>
+                        <ProgressBar percentage={progressPercentage} />
+                    </header>
+
+                    <div className="flex justify-between items-center mb-6 py-2 px-4 bg-blue-50 rounded-xl shadow-inner border border-blue-100">
+                        <p className="text-sm sm:text-base font-medium text-blue-800">Người chơi: <span className="font-bold">{playerName}</span></p>
+                        <p className="text-sm sm:text-base font-medium text-blue-800">Điểm: <span className="text-xl font-extrabold text-red-600">{score}</span></p>
+                        <p className="text-sm sm:text-base font-medium text-blue-800">Câu: <span className="font-bold">{currentQuestionIndex + 1}/{totalQuestions}</span></p>
+                    </div>
+
+                    <div className="mb-8">
+                        {renderQuestionComponent()}
+                    </div>
+
+                    <div className="mt-8 border-t pt-6 flex justify-between items-center flex-wrap gap-4">
+                        <div className="relative">
+                            <button
+                                className="bg-yellow-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 hover:bg-yellow-600 active:scale-95"
+                                onMouseEnter={() => setIsHintVisible(true)}
+                                onMouseLeave={() => setIsHintVisible(false)}
+                                onTouchStart={() => setIsHintVisible(true)}
+                                onTouchEnd={() => setIsHintVisible(false)}
+                            >
+                                Gợi ý
+                            </button>
+                            <div className={`absolute bottom-full mb-2 w-max max-w-[90vw] sm:max-w-sm p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded-xl shadow-lg transition-all duration-300 transform origin-bottom-left ${isHintVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'}`}>
+                                <p className="font-semibold text-yellow-800">Gợi ý:</p>
+                                <p className="text-yellow-700">{currentQuestion.hint_vi || 'Không có gợi ý.'}</p>
+                            </div>
+                        </div>
+                        
+                        <button onClick={handleNext} disabled={!isAnswered} className="flex-grow py-3 px-4 bg-blue-500 text-white font-bold rounded-xl shadow-xl transition duration-300 hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed active:scale-98">
+                            {currentQuestionIndex === totalQuestions - 1 ? 'Hoàn thành' : 'Câu tiếp theo'}
+                        </button>
+                    </div>
+
+                    {isAnswered && (
+                        <RationaleBox question={currentQuestion} isCorrect={isCorrect} submittedAnswer={submittedAnswer} />
+                    )}
+                </div>
+            );
+        };
+        
+        // --- Component: App (from App.tsx) ---
+        const App = () => {
+            const [gameState, setGameState] = React.useState('start');
+            const [playerName, setPlayerName] = React.useState('');
+            const [score, setScore] = React.useState(0);
+            const [shuffledQuestions, setShuffledQuestions] = React.useState([]);
+            const [incorrectAnswers, setIncorrectAnswers] = React.useState([]);
+
+             const shuffleQuestions = React.useCallback(() => {
+                const array = [...questions];
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                setShuffledQuestions(array);
+            }, []);
+
+            React.useEffect(() => {
+                shuffleQuestions();
+            }, [shuffleQuestions]);
+
+            const handleStartQuiz = (name) => {
+                setPlayerName(name);
+                setScore(0);
+                setIncorrectAnswers([]);
+                setGameState('quiz');
+            };
+
+            const handleEndQuiz = (finalScore, mistakes) => {
+                setScore(finalScore);
+                setIncorrectAnswers(mistakes);
+                setGameState('end');
+            };
+            
+            const handleRestartQuiz = () => {
+                 shuffleQuestions();
+                 setGameState('start');
+            };
+
+            const handleReview = () => {
+                setGameState('review');
+            };
+
+             const handleBackToEndScreen = () => {
+                setGameState('end');
+            };
+
+            const renderContent = () => {
+                switch (gameState) {
+                    case 'quiz':
+                        return <QuizScreen 
+                                    playerName={playerName} 
+                                    onEnd={handleEndQuiz} 
+                                    totalQuestions={shuffledQuestions.length}
+                                    questionSet={shuffledQuestions}
+                                />;
+                    case 'end':
+                        return <EndScreen 
+                                    playerName={playerName} 
+                                    score={score} 
+                                    totalQuestions={shuffledQuestions.length}
+                                    onRestart={handleRestartQuiz} 
+                                    onReview={incorrectAnswers.length > 0 ? handleReview : null}
+                                />;
+                    case 'review':
+                        return <ReviewScreen 
+                                    incorrectAnswers={incorrectAnswers}
+                                    onBack={handleBackToEndScreen}
+                                />;
+                    default:
+                         return <StartScreen onStart={handleStartQuiz} totalQuestions={questions.length} />;
+                }
+            };
+
+            return (
+                <div className="p-4 sm:p-8 flex justify-center items-start min-h-screen">
+                    <div className="w-full max-w-3xl bg-white rounded-xl shadow-2xl p-6 sm:p-8 md:p-10 border border-gray-100 min-h-[80vh]">
+                        {renderContent()}
+                    </div>
+                </div>
+            );
+        };
+        
+        // --- Entry point (from index.tsx) ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(
+            <React.StrictMode>
+                <App />
+            </React.StrictMode>
+        );
+
+    </script>
+</body>
+</html>
